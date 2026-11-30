@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.12.0
 
 ### Fixed
 
@@ -8,6 +8,11 @@
 - A save that a site's `EntrySaving` listener vetoes is answered with 422 (`error_blocked`) instead of "saved", on the page and in the control panel card. A veto can only be seen at the write: when it hits a later entry of a batch, the answer lists the entries already written under `saved`.
 - Fields the control panel locks (`read_only`, `hidden`, `computed`) are refused on the save route too, as the markers already did.
 - The control panel card refuses a request that carries no value (422) instead of writing `null` over the field.
+
+### Upgrading
+
+- No migration, no new config key, no Control-Panel bundle change. The language files gain one key each (`error_blocked`, in `lang/de` and `lang/en`).
+- Minor version: a save that a site's `EntrySaving` listener vetoes now answers 422 where it used to answer "saved", and a batch with one refused entry is refused whole. Clients that read the old answers see a different response.
 
 ## 1.11.4
 
