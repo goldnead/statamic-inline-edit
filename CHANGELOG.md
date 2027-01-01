@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- The image card no longer opens the asset browser by itself; the field's own Browse button opens it.
+
 ## 1.12.0
 
 ### Fixed
