@@ -19,7 +19,6 @@ const props = defineProps([
     'csrfToken',
     'readOnly',
     'inplace',    // the frame stands where the content stood, not on a card
-    'picker',     // a picture: open the asset browser straight away
     'labels',     // { save, saving, close, failed }
     'stamp',      // the entry as the opening page saw it, echoed back on save
 ]);
@@ -164,31 +163,6 @@ let observer = null;
 let overlays = null;
 const root = ref(null);
 
-/**
- * A double-click on a picture means "another picture", so the asset browser
- * opens with the card rather than one click later.
- *
- * Core's asset field opens it from its own Browse button, and that button is
- * the only handle there is: no event, no prop. Looked for until the field has
- * mounted, clicked once, and if it is never found the card simply shows the
- * field with its button, which is where the person would have clicked anyway.
- */
-function openBrowser() {
-    const deadline = Date.now() + 4000;
-
-    (function look() {
-        const button = root.value?.querySelector('[data-browse], .assets-fieldtype button, .assets-fieldtype-picker button');
-
-        if (button) {
-            button.click();
-
-            return;
-        }
-
-        if (Date.now() < deadline) setTimeout(look, 100);
-    })();
-}
-
 function reportHeight() {
     // The form's own box, never `documentElement.scrollHeight`. The document
     // in a frame is at least as tall as the frame, so a panel sized from it
@@ -309,8 +283,6 @@ onMounted(() => {
         overlays = new MutationObserver(() => requestAnimationFrame(reportHeight));
         overlays.observe(document.body, { childList: true, subtree: true });
     }
-
-    if (props.picker) openBrowser();
 
     document.addEventListener('keydown', onKeydown);
     window.addEventListener('message', onMessage);

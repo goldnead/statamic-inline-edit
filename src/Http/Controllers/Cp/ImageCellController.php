@@ -105,7 +105,6 @@ class ImageCellController extends FieldController
             // The entry as the page saw it, appended by the script on open.
             'stamp' => (string) $request->query('stamp', ''),
             'inplace' => false,
-            'picker' => true,
             'labels' => [
                 'save' => __('statamic-inline-edit::messages.save'),
                 'saving' => __('statamic-inline-edit::messages.saving'),
